@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One-Click Material Baker for Blender — Lazy 3D</title>
+<meta name="description" content="Bake procedural Blender materials to texture maps in Cycles. Use Auto UV, pack a selection into one atlas or bake a single shader node.">
+<meta name="theme-color" content="#e6e6e5">
+<meta name="author" content="Lazy 3D">
+<meta property="og:type" content="website">
+<meta property="og:title" content="One-Click Material Baker for Blender">
+<meta property="og:description" content="Pick the maps you need. Bake a material, a whole selection or one node output.">
+<link rel="canonical" href="https://vladislavmaltsev3d.github.io/one-click-material-baker/">
+<meta property="og:url" content="https://vladislavmaltsev3d.github.io/one-click-material-baker/">
+<meta property="og:image" content="https://vladislavmaltsev3d.github.io/one-click-material-baker/media/share.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image:alt" content="A red 1968 Mustang with three of its baked texture maps">
+<link rel="icon" href="baker.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+<script defer src="store.js"></script>
+<script defer src="clips.js"></script>
+<script defer src="player.js"></script>
+<script defer src="page.js"></script>
+</head>
+<body>
+<main id="top">
+  <section class="opening" aria-labelledby="product">
+    <div class="intro">
+      <h1 id="product">One-Click <br>Material Baker</h1>
+      <p><strong>A texture baker for Blender.</strong><br>Pick the maps you need. Bake a material, a whole selection or a single node output.</p>
+    </div>
+    <div class="frame lead" data-clip="hero" style="--aspect:1080 / 540">
+  <a class="enlarge" href="media/hero.gif" aria-label="Enlarge From mesh to material">
+    <img src="media/hero.jpg" width="1080" height="540" fetchpriority="high" alt="A red Mustang rotates under orange arches as a wipe reveals the baked finish. Three cards show its albedo, normal and roughness atlases.">
+    <span class="open-icon" aria-hidden="true"></span>
+  </a>
+  <button type="button" class="play" hidden aria-label="Play From mesh to material"></button>
+</div>
+    <div class="under">
+      <a href="media/blender.gif" data-open="blender" class="watch"><i aria-hidden="true"></i>See it in Blender</a>
+      <a href="downloads/one_click_baker-1.0.0.zip" class="download" download data-installer>Download add-on <span aria-hidden="true">↓</span></a>
+    </div>
+  </section>
+  <section class="split dark" id="bake">
+    <div>
+      <span class="label">Bake Maps</span>
+      <h2>Seven maps. <br>One click.</h2>
+      <p>Select a mesh in Object Mode. Press <b>N</b> and open <b>Baker</b> in the 3D Viewport or Shader Editor. Keep <b>Auto UV</b> on and click <b>Bake Maps</b>.</p>
+      <p>Start with seven maps or choose your own set. Pick a resolution from 256 to 8192 px, or enter a custom size. To use a particular UV layer, choose <b>Custom UV</b> and pick it by name.</p>
+      <a class="text-link" href="#channels">Explore all 12 maps <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="switcher"><div class="frame" data-clip="blender" style="--aspect:1020 / 728">
+  <a class="enlarge" href="media/blender.gif" aria-label="Enlarge Bake Maps">
+    <img src="media/blender.jpg" width="1020" height="728" loading="lazy" decoding="async" alt="Turn on Auto Replace and bake seven maps for a glazed ceramic bottle in the 3D Viewport.">
+    <span class="open-icon" aria-hidden="true"></span>
+  </a>
+  <button type="button" class="play" hidden aria-label="Play Bake Maps"></button>
+</div>
+ <div class="choices" role="group" aria-label="Baking one mesh"><a href="media/blender.gif" data-switch="blender" role="button" aria-pressed="true">Bake Maps</a>
+<a href="media/uv.gif" data-switch="uv" role="button" aria-pressed="false">Custom UV</a>
+<a href="media/replace.gif" data-switch="replace" role="button" aria-pressed="false">Auto Replace</a></div>
+</div>
+  </section>
+  <section id="selection">
+    <div class="split reverse">
+      <div>
+        <span class="label">Bake Selected</span>
+        <h2>36 parts. <br>One material.</h2>
+        <p>From the radio case down to the tuning needle, every piece keeps its own mesh. Select them together and the button changes to <b>Bake Selected</b>.</p>
+        <p>Choose <b>Shared Atlas</b>. The baker packs the selection into one UV tile and assigns one textured material across all the parts.</p>
+      </div>
+      <div class="switcher"><div class="frame" data-clip="parts" style="--aspect:960 / 540">
+  <a class="enlarge" href="media/parts.gif" aria-label="Enlarge 36 separate pieces">
+    <img src="media/parts.jpg" width="960" height="540" loading="lazy" decoding="async" alt="The radio separates into its case, grille, tuning dial, handle and controls. The 36 parts come back together.">
+    <span class="open-icon" aria-hidden="true"></span>
+  </a>
+  <button type="button" class="play" hidden aria-label="Play 36 separate pieces"></button>
+</div>
+ <div class="choices" role="group" aria-label="Radio example"><a href="media/parts.gif" data-switch="parts" role="button" aria-pressed="true">Assembly</a>
+<a href="media/batch.gif" data-switch="batch" role="button" aria-pressed="false">In Blender</a>
+<a href="media/radio.gif" data-switch="radio" role="button" aria-pressed="false">Baked maps</a></div>
+</div>
+    </div>
+    <div class="pair">
+      <figure>
+        <div class="frame" data-clip="sets" style="--aspect:960 / 480">
+  <a class="enlarge" href="media/sets.gif" aria-label="Enlarge One atlas or separate sets">
+    <img src="media/sets.jpg" width="960" height="480" loading="lazy" decoding="async" alt="Three ceramic vessels rotate beside one shared albedo atlas. It unfolds into an individual map for each piece.">
+    <span class="open-icon" aria-hidden="true"></span>
+  </a>
+  <button type="button" class="play" hidden aria-label="Play One atlas or separate sets"></button>
+</div>
+        <figcaption>One atlas for the set.</figcaption>
+        <p>These three glazes share one albedo texture. Include a map for each property that varies between pieces. <a data-open="atlas" href="media/atlas.gif">Watch the bake</a>.</p>
+      </figure>
+      <figure>
+        <div class="frame" data-clip="separate" style="--aspect:1050 / 620">
+  <a class="enlarge" href="media/separate.gif" aria-label="Enlarge Separate Sets">
+    <img src="media/separate.jpg" width="1050" height="620" loading="lazy" decoding="async" alt="Choose Separate Sets, enable Auto Replace and run Bake Selected on three ceramic pieces.">
+    <span class="open-icon" aria-hidden="true"></span>
+  </a>
+  <button type="button" class="play" hidden aria-label="Play Separate Sets"></button>
+</div>
+        <figcaption>Or one set per object.</figcaption>
+        <p><b>Separate Sets</b> writes a folder for each mesh. Turn on <b>Auto Replace</b> to assign the new materials as you bake.</p>
+      </figure>
+    </div>
+  </section>
+  <section class="split dark" id="compare">
+    <div>
+      <span class="label">Before and after</span>
+      <h2>Check <br>the finish.</h2>
+      <p>Drag the line to compare the original shader with its baked replacement. Both renders use the same camera and lighting.</p>
+      <p>Try the car paint, a ceramic glaze or the narrow slats of the radio grille.</p>
+    </div>
+    <div class="compare">
+  <div class="compare-frame" data-example="mustang" style="--cut:50%">
+    <img class="after" width="1536" height="960" loading="lazy" src="media/mustang-baked.jpg" alt="Baked material on an open-top red Mustang">
+    <img class="before" width="1536" height="960" loading="lazy" src="media/mustang-source.jpg" alt="Original material on the same Mustang">
+    <span class="compare-badge source" aria-hidden="true">Original</span><span class="compare-badge baked" aria-hidden="true">Baked</span>
+    <div class="divider" aria-hidden="true"><span><svg width="26" height="22" viewBox="0 0 26 22" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M8 5L2 11L8 17M18 5L24 11L18 17"/></svg></span></div>
+    <input id="compare-slider" type="range" min="0" max="100" step="1" value="50" aria-label="Visible percentage of the original material" aria-valuetext="50 percent original, 50 percent baked">
+  </div>
+  <div class="choices compare-choices" role="group" aria-label="Choose a comparison">
+   <a role="button" href="media/mustang-baked.jpg" data-pair="mustang" data-note="The paint changes most around the hood and doors. A single Principled shader approximates the original layered finish." data-alt="an open-top red Mustang" aria-pressed="true">Mustang</a>
+<a role="button" href="media/glazes-baked.jpg" data-pair="glazes" data-note="Look at the copper band and the speckled glaze. The original uses a node group and a Mix Shader." data-alt="three glazed ceramic pieces" aria-pressed="false">Ceramics</a>
+<a role="button" href="media/workshop-baked.jpg" data-pair="workshop" data-note="Follow the narrow slats and the tuning scale. All 36 meshes use one shared material after the bake." data-alt="a workshop radio" aria-pressed="false">Radio</a>
+  </div>
+  <p class="comparison-note" id="comparison-note" aria-live="polite">The paint changes most around the hood and doors. A single Principled shader approximates the original layered finish.</p>
+  <noscript><p>Mustang <a href="media/mustang-source.jpg">Original</a> · <a href="media/mustang-baked.jpg">Baked</a><br>Ceramics <a href="media/glazes-source.jpg">Original</a> · <a href="media/glazes-baked.jpg">Baked</a><br>Radio <a href="media/workshop-source.jpg">Original</a> · <a href="media/workshop-baked.jpg">Baked</a></p></noscript>
+ </div>
+  </section>
+  <section id="shader">
+    <div class="intro">
+      <h2>Replace a material. <br>Or one output.</h2>
+      <p>The baker follows the active material output through node groups and Mix Shaders. In the Shader Editor, you can also bake a single output.</p>
+    </div>
+    <div class="pair">
+      <figure>
+        <div class="frame" data-clip="replace" style="--aspect:1130 / 644">
+  <a class="enlarge" href="media/replace.gif" aria-label="Enlarge Auto Replace">
+    <img src="media/replace.jpg" width="1130" height="644" loading="lazy" decoding="async" alt="A procedural glaze with two Principled shaders becomes a single Principled material with baked image textures.">
+    <span class="open-icon" aria-hidden="true"></span>
+  </a>
+  <button type="button" class="play" hidden aria-label="Play Auto Replace"></button>
+</div>
+        <figcaption>Auto Replace</figcaption>
+        <p>Check <b>Auto Replace</b> before you click <b>Bake Maps</b>. The new Principled BSDF uses the exported images and remembers its source for the next bake.</p>
+      </figure>
+      <figure>
+        <div class="frame" data-clip="node" style="--aspect:1130 / 644">
+  <a class="enlarge" href="media/node.gif" aria-label="Enlarge Bake Active Node">
+    <img src="media/node.jpg" width="1130" height="644" loading="lazy" decoding="async" alt="Choose the Factor output of Noise Texture. A red BAKE RESULT frame holds the baked image wired to Roughness. The Color link stays in place.">
+    <span class="open-icon" aria-hidden="true"></span>
+  </a>
+  <button type="button" class="play" hidden aria-label="Play Bake Active Node"></button>
+</div>
+        <figcaption>Bake Active Node</figcaption>
+        <p>One wired output is picked automatically. If several are wired, choose one. <b>Auto Replace Links</b> redirects its connections and keeps the original node.</p>
+      </figure>
+    </div>
+    <p class="footnote">Click any animation to enlarge it. The interface clips skip the wait while Cycles bakes.</p>
+  </section>
+  <section id="channels" class="dark">
+    <div class="intro">
+      <div><span class="label">Texture maps</span><h2>One material. <br>Twelve maps.</h2></div>
+      <div><p>Pick a map to see it on this electric GT from BlenderKit. Start with the paint, then check the glass and tires.</p><a class="text-link" href="media/maps.gif" data-open="maps">Play the sequence <span aria-hidden="true">↗</span></a></div>
+    </div>
+    <div class="gallery-body">
+   <div class="contact" role="group" aria-label="Choose a texture map">
+   <a class="choice" role="button" href="media/maps/albedo.jpg" data-map="albedo" data-note="The teal paint, orange wrap and white stripes without lighting or reflections." data-format="sRGB PNG" aria-label="Albedo" aria-pressed="true">
+      <span class="coin"><img src="media/maps/albedo.jpg" width="1280" height="832" alt="" loading="lazy" decoding="async"></span><span>Albedo</span>
+   </a>
+<a class="choice" role="button" href="media/maps/roughness.jpg" data-map="roughness" data-note="The dark windshield reflects sharply. The brighter rubber scatters light." data-format="Linear PNG" aria-label="Roughness" aria-pressed="false">
+      <span class="coin"><img src="media/maps/roughness.jpg" width="1280" height="832" alt="" loading="lazy" decoding="async"></span><span>Roughness</span>
+   </a>
+<a class="choice" role="button" href="media/maps/specular.jpg" data-map="specular" data-note="Controls Specular IOR Level. Compare the bright glass with the darker tires." data-format="Linear PNG" aria-label="Specular" aria-pressed="false">
+      <span class="coin"><img src="media/maps/specular.jpg" width="1280" height="832" alt="" loading="lazy" decoding="async"></span><span>Specular</span>
+   </a>
+<a class="choice" role="button" href="media/maps/metallic.jpg" data-map="metallic" data-note="The alloy wheels are bright. Rubber, glass and vinyl are dark." data-format="Linear PNG" aria-label="Metallic" aria-pressed="false">
+      <span class="coin"><img src="media/maps/metallic.jpg" width="1280" height="832" alt="" loading="lazy" decoding="async"></span><span>Metallic</span>
+   </a>
+<a class="choice" role="button" href="media/maps/normal.jpg" data-map="normal" data-note="The preview shows the surface normals in camera space. The file stores tangent-space normals." data-format="16-bit PNG · OpenGL +Y" aria-label="Normal" aria-pressed="false">
+      <span class="coin"><img src="media/maps/normal.jpg" width="1280" height="832" alt="" loading="lazy" decoding="async"></span><span>Normal</span>
+   </a>
+<a class="choice" role="button" href="media/maps/height.jpg" data-map="height" data-note="The stripes sit above the paint. Height stores the relief before scale and midlevel." data-format="16-bit PNG · 0–1" aria-label="Height" aria-pressed="false">
+      <span class="coin"><img src="media/maps/height.jpg" width="1280" height="832" alt="" loading="lazy" decoding="async"></span><span>Height</span>
+   </a>
+<a class="choice" role="button" href="media/maps/displacement.jpg" data-map="displacement" data-note="Signed offsets after scale and midlevel. Middle gray means zero in this preview." data-format="32-bit OpenEXR" aria-label="Displacement" aria-pressed="false">
+      <span class="coin"><img src="media/maps/displacement.jpg" width="1280" height="832" alt="" loading="lazy" decoding="async"></span><span>Displacement</span>
+   </a>
+<a class="choice" role="button" href="media/maps/ao.jpg" data-map="ao" data-note="Light reaches the roof more easily than the wheel wells and the gaps between spokes." data-format="Linear PNG" aria-label="AO" aria-pressed="false">
+      <span class="coin"><img src="media/maps/ao.jpg" width="1280" height="832" alt="" loading="lazy" decoding="async"></span><span>AO</span>
+   </a>
+<a class="choice" role="button" href="media/maps/alpha.jpg" data-map="alpha" data-note="The body is opaque white in the map. The windows and lamp covers have lower opacity." data-format="Linear PNG" aria-label="Alpha" aria-pressed="false">
+      <span class="coin"><img src="media/maps/alpha.jpg" width="1280" height="832" alt="" loading="lazy" decoding="async"></span><span>Alpha</span>
+   </a>
+<a class="choice" role="button" href="media/maps/emission.jpg" data-map="emission" data-note="The LEDs are the light source. This map includes their color and intensity." data-format="Linear HDR OpenEXR" aria-label="Emission" aria-pressed="false">
+      <span class="coin"><img src="media/maps/emission.jpg" width="1280" height="832" alt="" loading="lazy" decoding="async"></span><span>Emission</span>
+   </a>
+<a class="choice" role="button" href="media/maps/transmission.jpg" data-map="transmission" data-note="White marks the clear headlight covers. The tinted windows transmit less light." data-format="Linear PNG" aria-label="Transmission" aria-pressed="false">
+      <span class="coin"><img src="media/maps/transmission.jpg" width="1280" height="832" alt="" loading="lazy" decoding="async"></span><span>Transmission</span>
+   </a>
+<a class="choice" role="button" href="media/maps/appearance.jpg" data-map="appearance" data-note="A snapshot of the Cycles lighting, reflections and shadows baked onto the car." data-format="Linear HDR OpenEXR" aria-label="Lit Appearance" aria-pressed="false">
+      <span class="coin"><img src="media/maps/appearance.jpg" width="1280" height="832" alt="" loading="lazy" decoding="async"></span><span>Lit Appearance</span>
+   </a>
+   </div>
+   <figure class="selected">
+    <a id="open-map" href="media/maps/albedo.jpg" aria-label="Open the Albedo preview"><img id="part" src="media/maps/albedo.jpg" width="1280" height="832" loading="lazy" alt="Albedo on the electric GT from BlenderKit"></a>
+    <figcaption aria-live="polite" aria-atomic="true"><span id="part-name">Albedo</span><span id="map-format">sRGB PNG</span><span id="map-text">The teal paint, orange wrap and white stripes without lighting or reflections.</span></figcaption>
+   </figure>
+ </div>
+    <p class="footnote">The first seven maps are on by default. These previews use a 4K atlas and subtle shading to show the shape. PNG and OpenEXR files keep the original channel values.</p>
+  </section>
+  <section id="engines" class="split reverse">
+    <div>
+      <span class="label">Engine Pack</span>
+      <h2>Ready for <br>your engine.</h2>
+      <p>See how the GT’s occlusion, roughness and metallic maps fit into one <b>ORM</b> texture. Red stores occlusion, green stores roughness and blue stores metallic.</p>
+      <p>Choose glTF, Godot, Unreal Engine or Unity in <b>Engine Pack</b>. Import the packed image with sRGB off. Check <b>Texture Pack.json</b> for the channel layout.</p>
+      <details class="engine-details"><summary>See channel layouts</summary>
+      <dl><dt>glTF / Godot</dt><dd><b>ORM.</b> Red carries occlusion, green roughness and blue metallic.</dd>
+<dt>Unreal Engine</dt><dd><b>ORM + DirectX normal.</b> The same ORM layout plus a DirectX normal when Normal is checked.</dd>
+<dt>Unity URP / Built-in</dt><dd><b>MetallicSmoothness.</b> Metallic in RGB and smoothness in alpha.</dd>
+<dt>Unity HDRP</dt><dd><b>MaskMap.</b> Metallic in red, occlusion in green, zero in blue and smoothness in alpha.</dd></dl>
+      <p>For a pack by itself, uncheck every individual map and turn off Auto Replace. With several meshes, use Separate Sets.</p></details>
+    </div>
+    <div class="switcher"><div class="frame" data-clip="packing" style="--aspect:1020 / 728">
+  <a class="enlarge" href="media/packing.gif" aria-label="Enlarge Three channels in one PNG">
+    <img src="media/packing.jpg" width="1020" height="728" loading="lazy" decoding="async" alt="An electric GT cycles through ambient occlusion, roughness, metallic and the RGB image that combines them.">
+    <span class="open-icon" aria-hidden="true"></span>
+  </a>
+  <button type="button" class="play" hidden aria-label="Play Three channels in one PNG"></button>
+</div>
+ <div class="choices" role="group" aria-label="Engine export"><a href="media/packing.gif" data-switch="packing" role="button" aria-pressed="true">ORM texture</a>
+<a href="media/pack.gif" data-switch="pack" role="button" aria-pressed="false">In Blender</a></div>
+</div>
+  </section>
+  <section id="start" class="last">
+    <div class="intro">
+      <div><span class="label">Version 1.0.0 · Blender 4.5+ · Cycles</span><h2>Try it <br>in Blender.</h2></div>
+      <div><p>Install the extension ZIP, then open the practice file. The ceramic pieces are already selected. Click <b>Bake Selected</b>.</p>
+      <a class="download install-bottom" href="downloads/one_click_baker-1.0.0.zip" download>Download add-on <span aria-hidden="true">↓</span></a></div>
+    </div>
+    <div class="editions">
+      <article>
+        <h3>Material Baker Lab</h3>
+        <p>Start with three glazed vessels. Switch to the second scene to bake the 36-piece radio.</p>
+        <div><a class="download" download href="downloads/Material-Baker-Lab-1.0.blend">Download demo <span aria-hidden="true">↓</span></a><span class="manual">.blend · 511 KB</span></div>
+      </article>
+      <article>
+        <h3>Illustrated guide</h3>
+        <p>Follow the steps for setup, UVs and node baking. Save a copy to keep the guide offline.</p>
+        <div><a class="download" href="downloads/One-Click-Material-Baker-1.0.0.html">Open guide <span aria-hidden="true">↗</span></a><a class="manual" href="downloads/One-Click-Material-Baker-1.0.0.html" download>Save HTML</a></div>
+      </article>
+    </div>
+    <div class="store-row" hidden><a data-store class="download" href="#start">Get on Superhive <span aria-hidden="true">↗</span></a></div>
+    <details><summary>How do I install the add-on?</summary>
+       <ol>
+         <li>In Blender 4.5 or later, open <b>Edit → Preferences → Add-ons</b>. From the top-right menu choose <b>Install from Disk</b>.</li>
+         <li>Choose <b>one_click_baker-1.0.0.zip</b> and enable the extension. Keep the ZIP intact. The practice file is a separate download.</li>
+         <li>In Object Mode, select a mesh and press <b>N</b>. Open <b>Baker</b> in the 3D Viewport or in the Shader Editor with <b>Object</b> selected.</li>
+       </ol>
+       <p>Baking runs locally in Cycles with the tools bundled in Blender.</p>
+    </details>
+    <details><summary>What happens to my UVs?</summary>
+       <p><b>Auto UV</b> reuses a suitable layout or prepares a bake layer. Source textures keep their original UVs. <b>Custom UV</b> lets you select a layer on each mesh. Each texture set uses one 0–1 tile.</p>
+       <p>On meshes with modifiers, the baker may add a <b>Baker UV</b> modifier. Keep it while the baked material uses it. Bake again after changing topology.</p>
+    </details>
+    <details><summary>What if my shader has no Principled BSDF?</summary>
+       <p>The baker uses the inputs it can read. A missing input may use an estimate or a default. <b>Bake Report.txt</b> records these decisions. A single Principled shader can only approximate some mixed or view-dependent materials.</p>
+       <p><b>Estimate Missing Relief</b> can use albedo brightness for missing relief. Turn it off for a neutral result. To capture the current Cycles lighting, choose <b>Lit Appearance</b>.</p>
+    </details>
+    <details><summary>Where are the textures saved?</summary>
+       <p>Each run creates a new folder. The default is <b>//Bakes</b> beside a saved .blend or <b>Documents/Bakes</b> for an unsaved file. Click <b>Open Output Folder</b> after the bake. Undo restores scene changes and leaves exported files on disk.</p>
+    </details>
+    <details><summary>Which models are in the demo?</summary>
+       <p>The practice file includes the ceramics and the radio. The cars are separate, free BlenderKit models. The cover features the <a href="https://www.blendkit.com/asset-gallery-detail/c11f19c9-f1b1-428e-a148-33abd28381c0/">1968 Mustang by AIR3D</a>. The channel and engine examples use <a href="https://www.blendkit.com/asset-gallery-detail/c3c28d91-3547-4b7b-9cc3-68d00d7a6993/">Luxury Electric Car – Black by Ibrohim Toxirov</a> with a custom racing wrap. Both models use the <a href="https://www.blendkit.com/docs/licenses/">Royalty Free license</a>.</p>
+    </details>
+    <p class="credit">BlenderKit models by <a href="https://www.blendkit.com/asset-gallery-detail/c11f19c9-f1b1-428e-a148-33abd28381c0/">AIR3D</a> and <a href="https://www.blendkit.com/asset-gallery-detail/c3c28d91-3547-4b7b-9cc3-68d00d7a6993/">Ibrohim Toxirov</a>.</p>
+  </section>
+  <footer><span>Lazy 3D</span><a href="https://github.com/vladislavmaltsev3d/one-click-material-baker">GitHub ↗</a><a href="#top">Back to top ↑</a></footer>
+</main>
+<dialog id="viewer" aria-labelledby="clip-name">
+ <div class="viewer-inner">
+   <div class="viewer-head"><h3 id="clip-name">One-Click Material Baker</h3><button type="button" class="exit" aria-label="Close preview" autofocus>×</button></div>
+   <div class="frame expanded" id="lightbox"><img alt=""><button type="button" class="play" hidden aria-label="Play animation"></button></div>
+   <nav aria-label="Animation gallery"><button type="button" class="prev" aria-label="Previous animation">←</button><span class="position" aria-live="polite"></span><button type="button" class="next" aria-label="Next animation">→</button></nav>
+ </div>
+</dialog>
+</body>
+</html>
