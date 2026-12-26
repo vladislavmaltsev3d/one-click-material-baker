@@ -1,0 +1,3 @@
+9759e920d91617d9fc1d571ea28df541d4bdb1bd5b8fb56f30c14fab31f96912  one_click_baker-1.0.0.zip
+203fe8919f981f373a07adb0860662cf674b7d17c42bdf650dfef4705aaed68b  Material-Baker-Lab-1.0.blend
+8218e2ccfef3bfed3a4c3bdf88665bdfd571fce7521ba9f4b6381cb0ca091ec0  One-Click-Material-Baker-1.0.0.html
